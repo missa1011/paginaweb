@@ -5,20 +5,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         $domicilio = $_POST['domicilio'];
         $giro = $_POST['giro'];
         $razon_social = $_POST['razon_social'];
+        include_once("../lib/cone.php");
 
-        $server = "localhost";
-        $user = "root";
-        $pass = "";
-        $bd = "mipagina";
-
-        $conexion = new mysqli($server,$user,$pass,$bd);
-
-        if($conexion->connect_error){
-            die("conexion fallida: " . $conexion->connect_error);
-        }
-        else{
-            echo "conexion exitosa";
-        }
+        
 
         $sql = "INSERT INTO clientes (nombre, domicilio, giro, razon_social) VALUES ('".$nombre."','".$domicilio."','".$giro."','".$razon_social."')";
         if($conexion ->query($sql) === TRUE){
