@@ -5,10 +5,10 @@ if (!isset($_SESSION['usuario'])) {
     header('Location: ../login.php');
     exit;
 }
-// Cambiado a 'cone.php' según tu instrucción, pero verifica que la variable sea $cone
+
+// Conexión a la base de datos
 include '../lib/cone.php'; 
 
-//s
 $sql = "SELECT id, nombre, correo, es_admin FROM usuarios ORDER BY id DESC";
 $result = $cone->query($sql);
 
@@ -68,7 +68,6 @@ $usuarios = $result->fetch_all(MYSQLI_ASSOC);
             margin-bottom: 1.5rem;
         }
 
-        /* --- ALERTA DE ÉXITO --- */
         .alert-success {
             background-color: var(--success-bg);
             color: var(--success-text);
@@ -106,6 +105,7 @@ $usuarios = $result->fetch_all(MYSQLI_ASSOC);
         .acciones { display: flex; gap: 0.5rem; }
         
         .btn-info { background-color: #e0f2fe; color: var(--info); }
+        .btn-info:hover { background-color: #bae6fd; }
         .btn-warning { background-color: #fef3c7; color: var(--warning); }
         .btn-danger { background-color: #fee2e2; color: var(--danger); }
 
@@ -136,7 +136,7 @@ $usuarios = $result->fetch_all(MYSQLI_ASSOC);
         <?php endif; ?>
         
         <div class="btn-container">
-            <a href="crear.php" class="btn btn-primary">+ Agregar Usuario</a>
+            <a href="nuevo.php" class="btn btn-primary">+ Agregar Usuario</a>
         </div>
 
         <div class="table-responsive">
@@ -166,10 +166,11 @@ $usuarios = $result->fetch_all(MYSQLI_ASSOC);
                             </td>
                             <td class="acciones">
                                 <a href="ver.php?id=<?php echo $usuario['id']; ?>" class="btn btn-info">Ver</a>
+                                
                                 <a href="editar.php?id=<?php echo $usuario['id']; ?>" class="btn btn-warning">Editar</a>
                                 <a href="eliminar.php?id=<?php echo $usuario['id']; ?>" 
                                    class="btn btn-danger" 
-                                   onclick="return confirm('¿Seguro que deseas eliminar a <?php echo $usuario['nombre']; ?>?')">
+                                   onclick="return confirm('¿Seguro que deseas eliminar a <?php echo htmlspecialchars($usuario['nombre']); ?>?')">
                                    Eliminar
                                 </a>
                             </td>
